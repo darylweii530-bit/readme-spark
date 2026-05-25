@@ -1,0 +1,63 @@
+{
+  "source": "fallback",
+  "fallback_reason": "AI 开发员输出不安全或不可用：entry_command 不安全",
+  "developer_control": "ai_proposes_files_runtime_validates_paths_and_review_gates",
+  "limits": {
+    "max_files": 24,
+    "max_file_chars": 40000,
+    "required_files": {
+      "common": [
+        "README.md",
+        "README.zh-CN.md",
+        "LICENSE"
+      ],
+      "python": [
+        "pyproject.toml",
+        "tests/test_smoke.py"
+      ],
+      "node": [
+        "package.json",
+        "test/smoke.test.js"
+      ],
+      "go": [
+        "go.mod",
+        "main.go"
+      ],
+      "rust": [
+        "Cargo.toml",
+        "src/main.rs"
+      ],
+      "static-web": [
+        "index.html",
+        "favicon.ico"
+      ]
+    },
+    "allowed_profiles": [
+      {
+        "key": "python",
+        "label": "Python package or CLI",
+        "test_command": "python -m pytest -q"
+      },
+      {
+        "key": "node",
+        "label": "Node.js CLI, package, or small web/service project",
+        "test_command": "npm test"
+      },
+      {
+        "key": "go",
+        "label": "Go CLI or tiny service",
+        "test_command": "go test ./..."
+      },
+      {
+        "key": "rust",
+        "label": "Rust CLI or library",
+        "test_command": "cargo test"
+      },
+      {
+        "key": "static-web",
+        "label": "Static web app or browser tool",
+        "test_command": "static-check"
+      }
+    ]
+  }
+}
